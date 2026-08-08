@@ -1,6 +1,8 @@
 
 # 🛒 SmartSeg AI — Customer Segmentation & Marketing Intelligence
 
+🚀 **[Try SmartSeg AI Live →](https://retailcustomersegmentation-v7hafkfchpux788dmxvimq.streamlit.app/)**
+
 ## Project Overview
 
 SmartSeg AI is an interactive customer analytics application that combines **RFM analysis, K-Means clustering, and Generative AI** to turn retail transaction data into actionable business insights.
