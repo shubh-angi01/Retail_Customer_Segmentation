@@ -1,167 +1,181 @@
 
-# 🛒 Customer Segmentation Using RFM Analysis & KMeans Clustering
+# 🛒 SmartSeg AI — Customer Segmentation & Marketing Intelligence
 
-##  Project Overview
+## Project Overview
 
-This project focuses on customer segmentation using historical retail transaction data.  
-The objective is to identify distinct customer groups based on purchasing behavior and convert raw transactional data into meaningful business insights.
+SmartSeg AI is an interactive customer analytics application that combines **RFM analysis, K-Means clustering, and Generative AI** to turn retail transaction data into actionable business insights.
 
-Using the RFM framework (Recency, Frequency, Monetary)** along with **KMeans clustering**, customers are segmented into actionable groups such as high-value customers, loyal customers, regular customers, and at-risk customers.
+The project started with traditional customer segmentation and was enhanced with the **Google Gemini API** to help users quickly understand customer segments and generate practical, segment-specific marketing action plans.
 
-
-##  Business Problem
-
-Businesses often struggle to:
-- Identify their most valuable customers
-- Retain customers who are slowly becoming inactive
-- Allocate marketing budgets efficiently
-
-This project answers key business questions:
-- Who are the top revenue-generating customers?
-- Which customers are at risk of churn?
-- How can customers be grouped based on behavior rather than assumptions?
-
-
-
-## Dataset Description
-
-- Dataset: Online Retail Transactions
-- Format: Excel
-- Records: ~525,000 transactions
-- Time Period: 2009 – 2010
-
-### Key Columns
-- Invoice
-- InvoiceDate
-- Customer ID
-- Quantity
-- Price
-- Country
-
-
-
-##  Data Cleaning & Preprocessing
-
-The following steps were performed:
-
-- Converted InvoiceDate to datetime format
-- Filled missing product descriptions with "Not Specified"
-- Removed rows with missing Customer ID (treated as guest users)
-- Removed invalid records with negative quantity or price
-- Saved the cleaned dataset for reproducibility
-
- **Saved File**:  
-online_retail_cleaned.csv
-
-
-##  RFM Feature Engineering
-
-Each customer was evaluated using the RFM framework:
-
-- Recency → Days since last purchase  
-- Frequency → Number of unique invoices  
-- Monetary → Total amount spent  
-
-A reference date was set as one day after the latest invoice date to calculate recency accurately.
-
-**Saved File**:  
-RFM_table.csv
-
-
-
-##  Feature Scaling
-
-Since RFM values exist on different scales,(StandardScaler) was applied to normalize:
-- Recency
-- Frequency
-- Monetary
-
-This ensures unbiased clustering.
-
-
-
-##  Clustering Methodology
-
-### Algorithm Used
-- KMeans Clustering
-
-### Choosing Optimal Clusters
-- Used the Elbow Method
-- Tested cluster sizes from (k = 1 to 10)
-- Optimal number of clusters selected: (4)
-
-
-
-## Customer Segment Naming
-
-Clusters were mapped to meaningful business segments:
-
-- Champions – Recent, frequent, and high-spending customers  
-- Loyal High-Value Customers – Consistent and valuable buyers  
-- Regular Customers – Average engagement and spending  
-- At-Risk Customers – Long inactivity and low engagement  
-
-📁 **Saved File**:  
-customer_segment.csv
-
-
-## Visualizations
-
-The following plots were created and saved:
-
-### 1️. Frequency VS Monetary
-- Highlights high-frequency, high-spending customers
-- Helps identify revenue drivers
-
-### 2️. Recency VS Monetary
-- Identifies customers drifting toward inactivity
-- Useful for churn prevention strategies
-
-📁 **Saved Visuals**:
-- rfm_frequency_monetary.png
-- rfm_recency_monetary.png
+The application is built with **Python and Streamlit** and is designed to bridge the gap between data analysis and business decision-making.
 
 ---
 
-## Key Business Insights
+## 🎯 Business Problem
 
-- A small group of customers contributes a disproportionately high share of revenue
-- Many customers fall into low-frequency, low-monetary segments
-- Champions and loyal customers should be prioritized for retention and rewards
-- At-risk customers require re-engagement strategies such as discounts or reminders
+Retail businesses have large amounts of transaction data, but understanding which customers need attention and what action to take can be challenging.
+
+SmartSeg AI helps answer:
+
+- Which customer groups are most valuable?
+- Which customers show prolonged inactivity?
+- How do different customer groups behave?
+- What should the business prioritize for each segment?
 
 ---
 
-## Tech Stack
+## 🔍 Approach
 
-- Python  
-- Pandas,   
-- Matplotlib, Seaborn  
-- Scikit-learn  
-- Jupyter Notebook  
-- Git and Github
+### 1. Data Preparation
 
+The project uses the **Online Retail dataset**, containing approximately **525,000 transactions** from 2009–2010.
 
+The data was cleaned by:
 
-## Project 
+- Converting transaction dates to the correct format
+- Handling missing values
+- Removing records without Customer IDs
+- Removing invalid quantity and price values
+- Saving the cleaned dataset for reproducibility
 
-├── data/
-|    online_retail.xlsx
-│    online_retail_cleaned.csv
-│    RFM_table.csv
-│    customer_segment.csv
+### 2. RFM Analysis
+
+Customer behavior was summarized using three metrics:
+
+- **Recency** — Days since the customer's last purchase
+- **Frequency** — Number of unique invoices
+- **Monetary** — Total amount spent
+
+### 3. Customer Segmentation
+
+The RFM features were standardized using StandardScaler and clustered using **K-Means**.
+
+The **Elbow Method** was used to select the optimal number of clusters, resulting in **4 customer segments**:
+
+- 🏆 **Champions** — Recent, frequent, and high-spending customers
+- 💎 **Loyal High-Value Customers** — Consistent and valuable buyers
+- 👥 **Regular Customers** — Average engagement and spending
+- ⚠️ **At-Risk Customers** — Customers showing prolonged inactivity and lower engagement
+
+---
+
+## 🤖 Generative AI Enhancement
+
+The segmentation model was extended with the **Google Gemini API** to make the analytical results easier to understand and act upon.
+
+For a selected customer segment, the application uses its actual segment-level RFM metrics to generate two types of AI output.
+
+### 📋 Executive Summary
+
+A short interpretation of the selected segment that helps users quickly understand its customer behavior and most important characteristics.
+
+### 🚀 AI Action Plan
+
+A practical, segment-specific action plan containing:
+
+- Priority business objective
+- 3 recommended actions
+- 2 campaign ideas
+- 4 KPIs to monitor
+
+The AI layer is designed to complement the analytical model rather than replace it.
+
+In simple terms:
+
+> **RFM + K-Means answers "Who are these customers?"**
+
+> **Generative AI helps answer "What should the business do next?"**
+
+---
+
+## 🖥️ Interactive Dashboard
+
+The application is built using **Streamlit** and allows users to select a customer segment and explore its key metrics.
+
+![SmartSeg AI Dashboard](visuals/smartseg_ai_dashboard.png)
+
+### Dashboard includes:
+
+- Customer count
+- Average Recency
+- Average Frequency
+- Average Monetary Value
+- AI-generated Executive Summary
+- AI-generated Marketing Action Plan
+
+---
+
+## 💡 Key Business Insights
+
+The segmentation highlights meaningful differences in customer engagement and spending behavior.
+
+For example:
+
+- **Champions** represent highly engaged customers who are important for continued retention and loyalty.
+- **Regular Customers** provide an opportunity to increase purchase frequency and customer value.
+- **At-Risk Customers** show prolonged inactivity and require focused re-engagement efforts.
+
+The AI layer uses these segment characteristics to help translate analytical findings into practical business actions.
+
+---
+
+## 🛠️ Tech Stack
+
+### Data & Machine Learning
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- RFM Analysis
+- K-Means Clustering
+
+### Visualization
+
+- Matplotlib
+- Seaborn
+
+### Generative AI
+
+- Google Gemini API
+- Google GenAI Python SDK
+- Prompt Engineering
+
+### Application
+
+- Streamlit
+
+### Development
+
+- Jupyter Notebook
+- Git & GitHub
+
+---
+
+## 📁 Project Structure
+
+```text
+SmartSeg AI/
 │
-├── visuals/
-│    rfm_frequency_monetary.png
-│    rfm_recency_monetary.png
+├── app/
+│   ├── app.py
+│   ├── ai_recommender.py
+│   └── prompts.py
+│
+├── data/
+│   ├── online_retail.xlsx
+│   ├── online_retail_cleaned.csv
+│   ├── RFM_table.csv
+│   └── customer_segment.csv
 │
 ├── notebook/
-│    customer_segmentation.ipynb
+│   └── customer_segmentation.ipynb
 │
+├── visuals/
+│   ├── rfm_frequency_monetary.png
+│   ├── rfm_recency_monetary.png
+│   └── smartseg_ai_dashboard.png
+│
+├── .gitignore
 ├── requirements.txt
-├── README.md
-
-
- ## Conclusion
-
- This project applied RFM analysis and K-Means clustering to segment customers based on purchasing behavior. The analysis identified distinct customer groups such as high-value, regular, and at-risk customers. These insights can help businesses improve customer targeting, retention strategies, and revenue optimization. The project demonstrates a practical end-to-end customer segmentation workflow using Python and machine learning.
+└── README.md
